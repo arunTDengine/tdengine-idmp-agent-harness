@@ -1,0 +1,2 @@
+# Stdlib only — no third-party packages required.
+# Kept for deploy tooling / future optional deps.

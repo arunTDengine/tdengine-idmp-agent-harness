@@ -1,0 +1,23 @@
+services:
+  idmp-harness:
+    build: .
+    image: tdengine-idmp-agent-harness:latest
+    env_file:
+      - .env
+    environment:
+      IDMP_URL: ${IDMP_URL}
+      IDMP_API_KEY: ${IDMP_API_KEY:-}
+      IDMP_USER: ${IDMP_USER:-}
+      IDMP_PASSWORD: ${IDMP_PASSWORD:-}
+      BATCH_SIZE: ${BATCH_SIZE:-6}
+      INTERVAL_SECONDS: ${INTERVAL_SECONDS:-120}
+      ALLOW_WRITE: ${ALLOW_WRITE:-0}
+    volumes:
+      - harness-data:/app/data
+      - harness-logs:/app/logs
+    restart: unless-stopped
+    command: ["daemon"]
+
+volumes:
+  harness-data:
+  harness-logs:

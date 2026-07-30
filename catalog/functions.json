@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "source": "TDengine IDMP MCP + REST /api/v1",
+  "base_url_env": "IDMP_URL",
+  "functions": [
+    {
+      "id": "get_system_config",
+      "mcp": "get_system_config",
+      "rest": { "method": "GET", "path": "/api/v1/system/config" },
+      "risk": "read",
+      "probe": { "kind": "rest" }
+    },
+    {
+      "id": "list_elements",
+      "mcp": "list_elements",
+      "rest": { "method": "GET", "path": "/api/v1/elements", "query": { "limit": 20 } },
+      "risk": "read",
+      "probe": { "kind": "rest" },
+      "captures": ["root_element_id"]
+    },
+    {
+      "id": "search_elements",
+      "mcp": "search_elements",
+      "rest": { "method": "GET", "path": "/api/v1/elements/search", "query": { "keyword": "", "limit": 5 } },
+      "risk": "read",
+      "probe": { "kind": "rest" }
+    },
+    {
+      "id": "get_element_by_path",
+      "mcp": "get_element_by_path",
+      "rest": { "method": "GET", "path": "/api/v1/elements/by-path", "query_from_ctx": ["path"] },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "path": "element_path" }, "skip_if_missing": ["element_path"] }
+    },
+    {
+      "id": "get_elements_by_ids",
+      "mcp": "get_elements_by_ids",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_ids": "element_ids" }, "skip_if_missing": ["element_ids"] }
+    },
+    {
+      "id": "get_element_fullpath",
+      "mcp": "get_element_fullpath",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "root_element_id": "root_element_id" }, "skip_if_missing": ["element_id", "root_element_id"] }
+    },
+    {
+      "id": "get_element_context",
+      "mcp": "get_element_context",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_element_children",
+      "mcp": "list_element_children",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "parent_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "count_branch_elements",
+      "mcp": "count_branch_elements",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_element_attributes",
+      "mcp": "list_element_attributes",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/attributes" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] },
+      "captures": ["attribute_id"]
+    },
+    {
+      "id": "get_attribute_value",
+      "mcp": "get_attribute_value",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/attributes/{attribute_id}/value" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "attribute_id": "attribute_id" }, "skip_if_missing": ["element_id", "attribute_id"] }
+    },
+    {
+      "id": "get_attribute_history",
+      "mcp": "get_attribute_history",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/attributes/{attribute_id}/history" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "attribute_id": "attribute_id" }, "skip_if_missing": ["element_id", "attribute_id"] }
+    },
+    {
+      "id": "get_attributes_by_path",
+      "mcp": "get_attributes_by_path",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "path": "attribute_path" }, "skip_if_missing": ["attribute_path"] }
+    },
+    {
+      "id": "get_batch_attribute_data",
+      "mcp": "get_batch_attribute_data",
+      "rest": { "method": "POST", "path": "/api/v1/elements/{element_id}/attributes/data" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "attribute_ids": "attribute_ids" }, "skip_if_missing": ["element_id", "attribute_ids"] }
+    },
+    {
+      "id": "search_attributes",
+      "mcp": "search_attributes",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "keyword": "", "limit": 5 } }
+    },
+    {
+      "id": "list_element_templates",
+      "mcp": "list_element_templates",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp" }
+    },
+    {
+      "id": "list_element_templates_in_scope",
+      "mcp": "list_element_templates_in_scope",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_categories",
+      "mcp": "list_categories",
+      "rest": { "method": "GET", "path": "/api/v1/categories" },
+      "risk": "read",
+      "probe": { "kind": "mcp" }
+    },
+    {
+      "id": "list_element_annotations",
+      "mcp": "list_element_annotations",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_element_changes",
+      "mcp": "list_element_changes",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_events",
+      "mcp": "list_events",
+      "rest": { "method": "GET", "path": "/api/v1/events", "query": { "limit": 5 } },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "limit": 5 } },
+      "captures": ["event_id"]
+    },
+    {
+      "id": "search_events",
+      "mcp": "search_events",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "keyword": "", "limit": 5 } }
+    },
+    {
+      "id": "get_event",
+      "mcp": "get_event",
+      "rest": { "method": "GET", "path": "/api/v1/events/{event_id}" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "event_id": "event_id" }, "skip_if_missing": ["event_id"] }
+    },
+    {
+      "id": "get_event_annotations",
+      "mcp": "get_event_annotations",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "event_id": "event_id" }, "skip_if_missing": ["event_id"] }
+    },
+    {
+      "id": "get_event_count_unacknowledged",
+      "mcp": "get_event_count_unacknowledged",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp" }
+    },
+    {
+      "id": "list_analyses",
+      "mcp": "list_analyses",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/analyses" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] },
+      "captures": ["analysis_id"]
+    },
+    {
+      "id": "search_analyses",
+      "mcp": "search_analyses",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "keyword": "", "limit": 5 } }
+    },
+    {
+      "id": "get_analysis",
+      "mcp": "get_analysis",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/analyses/{analysis_id}" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "analysis_id": "analysis_id" }, "skip_if_missing": ["element_id", "analysis_id"] }
+    },
+    {
+      "id": "recommend_analyses",
+      "mcp": "recommend_analyses",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "list_panels",
+      "mcp": "list_panels",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/panels" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] },
+      "captures": ["panel_id"]
+    },
+    {
+      "id": "search_panels",
+      "mcp": "search_panels",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "keyword": "", "limit": 5 } }
+    },
+    {
+      "id": "get_panel",
+      "mcp": "get_panel",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/panels/{panel_id}" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id", "panel_id": "panel_id" }, "skip_if_missing": ["element_id", "panel_id"] }
+    },
+    {
+      "id": "get_panel_dashboard_counts",
+      "mcp": "get_panel_dashboard_counts",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "recommend_panels",
+      "mcp": "recommend_panels",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args_from_ctx": { "element_id": "element_id" }, "skip_if_missing": ["element_id"] }
+    },
+    {
+      "id": "search_dashboards",
+      "mcp": "search_dashboards",
+      "rest": { "method": "GET", "path": "/api/v1/elements/{element_id}/dashboards" },
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "keyword": "", "limit": 5 } }
+    },
+    {
+      "id": "list_contact_points",
+      "mcp": "list_contact_points",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp" }
+    },
+    {
+      "id": "get_notification_history",
+      "mcp": "get_notification_history",
+      "rest": null,
+      "risk": "read",
+      "probe": { "kind": "mcp", "args": { "limit": 5 } }
+    },
+    {
+      "id": "ask_idmp",
+      "mcp": "ask_idmp",
+      "rest": { "method": "POST", "path": "/api/v1/ai/chat" },
+      "risk": "read",
+      "probe": {
+        "kind": "mcp",
+        "args": { "question": "Summarize current system health in one sentence." },
+        "every_n_ticks": 6
+      }
+    },
+    {
+      "id": "create_attribute",
+      "mcp": "create_attribute",
+      "rest": { "method": "POST", "path": "/api/v1/elements/{element_id}/attributes" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "create_element_annotation",
+      "mcp": "create_element_annotation",
+      "rest": null,
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "create_analysis",
+      "mcp": "create_analysis",
+      "rest": { "method": "POST", "path": "/api/v1/elements/{element_id}/analyses" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "add_analysis",
+      "mcp": "add_analysis",
+      "rest": { "method": "POST", "path": "/api/v1/ai/analyses/create" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "manage_analysis",
+      "mcp": "manage_analysis",
+      "rest": null,
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "create_alarm_rule",
+      "mcp": "create_alarm_rule",
+      "rest": null,
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "create_panel",
+      "mcp": "create_panel",
+      "rest": { "method": "POST", "path": "/api/v1/elements/{element_id}/panels" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "add_panel",
+      "mcp": "add_panel",
+      "rest": { "method": "POST", "path": "/api/v1/ai/panels/create" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "delete_panel",
+      "mcp": "delete_panel",
+      "rest": { "method": "DELETE", "path": "/api/v1/elements/{element_id}/panels/{panel_id}" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "acknowledge_event",
+      "mcp": "acknowledge_event",
+      "rest": { "method": "POST", "path": "/api/v1/events/{event_id}/acknowledge" },
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "add_event_annotation",
+      "mcp": "add_event_annotation",
+      "rest": null,
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    },
+    {
+      "id": "update_contact_point",
+      "mcp": "update_contact_point",
+      "rest": null,
+      "risk": "write",
+      "probe": { "kind": "skip", "reason": "mutating" }
+    }
+  ]
+}

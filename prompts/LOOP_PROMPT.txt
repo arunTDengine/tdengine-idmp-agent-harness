@@ -1,0 +1,1 @@
+Run one TDengine IDMP harness agent tick: follow prompts/AGENT_TICK.md in the harness repo root. Execute ./run.sh tick --batch-size 6, then call the configured IDMP MCP tools for any read functions still never_probed or skipped as mcp-only (use data/state.json ctx). Persist coverage notes, keep writes disabled, reply with a short coverage delta only.
